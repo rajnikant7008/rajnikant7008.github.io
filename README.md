@@ -16,7 +16,7 @@ requests at runtime.
 
 ## Features
 
-- Dark design with glass cards and gradient accents
+- Dark design with flat cards and a single blue accent
 - Fixed sidebar on desktop; collapses to a compact header with a horizontal nav strip on mobile
 - Semantic heading outline (`h1` → `h2` → `h3`), skip link, labelled form fields, `aria-live` form status
 - All text meets WCAG AA contrast (4.5:1) against its background
