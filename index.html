@@ -1321,12 +1321,23 @@
         headers: { Accept: 'application/json' }
       })
         .then(function (res) {
-          if (!res.ok) throw new Error('Request failed');
-          form.reset();
-          setStatus('ok', 'Your message was sent, thank you!', '#i-check');
+          return res.json().catch(function () { return {}; }).then(function (data) {
+            if (res.ok) {
+              form.reset();
+              setStatus('ok', 'Your message was sent, thank you!', '#i-check');
+              return;
+            }
+            // Formspree blocks fetch() submissions while reCAPTCHA is on; a normal
+            // form post goes through its hosted reCAPTCHA page instead.
+            if (res.status === 403 && /recaptcha/i.test(data.error || '')) {
+              HTMLFormElement.prototype.submit.call(form);
+              return;
+            }
+            throw new Error(data.error || 'Request failed');
+          });
         })
         .catch(function () {
-          setStatus('err', 'Something went wrong. Please email me directly.', '#i-alert');
+          setStatus('err', 'Something went wrong. Please message me on LinkedIn instead.', '#i-alert');
         })
         .then(function () {
           btn.disabled = false;
